@@ -42,7 +42,7 @@
         },
         "component": {
           "description": "Infrastructure component outside of GitHub.",
-          "enum": ["SqlServer", "Postgresql", "Redis", "S3", "RabbitMq", "AspNetCoreRuntime", "VcRedist"]
+          "enum": ["SqlServer", "Postgresql", "Redis", "S3", "RabbitMq", "AspNetCoreRuntime", "VcRedist", "DotNetFramework", "Elasticsearch", "Solr", "Iis"]
         },
         "version": {
           "description": "One or more space-separated comparators, e.g. \">= 2.1.0\" or \">= 2.1.0 < 3.0.0\". Required for repositories; omit it for a component without versions, e.g. S3.",
