@@ -33,7 +33,6 @@
     },
     "dependency": {
       "type": "object",
-      "required": ["version"],
       "additionalProperties": false,
       "properties": {
         "repository": {
@@ -43,10 +42,10 @@
         },
         "component": {
           "description": "Infrastructure component outside of GitHub.",
-          "enum": ["SqlServer", "Postgresql", "Redis", "S3", "RabbitMq"]
+          "enum": ["SqlServer", "Postgresql", "Redis", "S3", "RabbitMq", "AspNetCoreRuntime", "VcRedist", "Etcd"]
         },
         "version": {
-          "description": "One or more space-separated comparators, e.g. \">= 2.1.0\" or \">= 2.1.0 < 3.0.0\".",
+          "description": "One or more space-separated comparators, e.g. \">= 2.1.0\" or \">= 2.1.0 < 3.0.0\". Required for repositories; omit it for a component without versions, e.g. S3.",
           "type": "string",
           "pattern": "^((>=|<=|>|<|=|~|\\^)\\s*)?\\d+(\\.\\d+){0,2}(\\s+((>=|<=|>|<|=|~|\\^)\\s*)?\\d+(\\.\\d+){0,2})*$"
         },
@@ -55,7 +54,9 @@
       "oneOf": [
         { "required": ["repository"] },
         { "required": ["component"] }
-      ]
+      ],
+      "if": { "required": ["repository"] },
+      "then": { "required": ["version"] }
     }
   }
 }
